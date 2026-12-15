@@ -20,7 +20,7 @@
 }
 html{background:var(--night)}
 body{margin:0;color:var(--text);background:var(--night) url('assets/paper.png');font:17px/1.6 Evolventa,Arial,sans-serif}
-main{background:linear-gradient(180deg,#192f43a8,transparent 90rem),linear-gradient(0deg,#143136b3,transparent 105rem)}
+main{background:linear-gradient(180deg,#192f43a8,transparent 90rem)}
 ::selection{background:var(--sage);color:#102633}
 h1,h2,h3,h4{color:var(--snow)}
 a{color:var(--ice);text-underline-offset:.2em;text-decoration-color:#8eb1cd}
