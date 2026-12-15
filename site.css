@@ -1,6 +1,8 @@
+@font-face{font-family:Inter;src:url('assets/fonts/inter.woff') format('woff');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Petale';src:local('Petale Bold'),local('Petale-Bold'),local('PetaleBold');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#243e38;--rust:#974827;--paper:#f6efdb;--line:#c4b799;--linen:#183b34}
-body{margin:0;color:var(--ink);background:var(--paper) url('assets/paper.png');font:18px/1.6 Georgia,'Times New Roman',serif}
+body{margin:0;color:var(--ink);background:var(--paper) url('assets/paper.png');font:17px/1.6 Inter,Arial,sans-serif}
 a{color:var(--rust);text-underline-offset:.2em}
 a:hover{color:#61311f}
 button{color:inherit;font:inherit;cursor:pointer}
@@ -8,20 +10,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #ec8b43;outline-offset:3p
 header{height:92svh;min-height:430px;position:relative;background:radial-gradient(ellipse at center,transparent 36%,#10201d70 100%),linear-gradient(#10242e90,#10242e99 40%,transparent 86%),#274548 url('assets/saga-213.avif') center 53%/cover;color:#fff8df;text-align:center;display:grid;align-items:start;padding-top:13svh;text-shadow:0 2px 18px #17282699}
 header:before{content:'';position:absolute;inset:18px;border:1px solid #f7e9c599;outline:1px solid #f7e9c555;outline-offset:5px;pointer-events:none}
 h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4{font-weight:normal;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(2.4rem,11.4vw,10rem);letter-spacing:-.05em}
-header p,.label,.key,nav,.note,#directory,.meta,.sourceLink,figcaption,.hotel p,.hotel a,footer p,footer li,dialog p{font-family:system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Petale,Inter,Arial,sans-serif;font-weight:700;overflow-wrap:anywhere;line-height:1.12;text-wrap:balance}
+h1{font-size:min(10vw,9.5rem);letter-spacing:-.05em}
+header p,.label,.key,nav,.note,#directory,.meta,.sourceLink,figcaption,.hotel p,.hotel a,footer p,footer li,dialog p{font-family:Inter,Arial,sans-serif}
 header p,.label{text-transform:uppercase;letter-spacing:.21em;font-size:clamp(.78rem,1.35vw,1.06rem);font-weight:600}
 header p{margin-top:1.3rem}
 header:after,footer:before{content:"";position:absolute;bottom:-6px;left:0;right:0;height:18px;background:var(--linen) url("assets/band.svg") center/auto 18px;border-block:2px solid #dbc694}
 .wrap{width:min(1120px,91%);margin:auto}
 section.wrap{padding-top:clamp(57px,7vw,98px)}
-h2,h3{font-size:clamp(2.25rem,5vw,4.35rem);letter-spacing:-.035em;text-align:center}
-.intro,.story{max-width:740px;margin:1.3rem auto 1.8rem;font-size:clamp(1.13rem,2vw,1.32rem)}
+h2,h3{font-size:clamp(1.8rem,4.6vw,4rem);letter-spacing:-.035em;text-align:center}
+.intro,.story{max-width:740px;margin:1.3rem auto 1.8rem;font-size:clamp(1rem,1.65vw,1.14rem)}
 .intro{text-align:center}
 #hotels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 25px}
 .hotel{display:flex;flex-direction:column;align-items:start}
-.hotel h3{font-size:1.65rem;letter-spacing:-.02em;text-align:left;margin:.6rem 0 .25rem}
+.hotel h3{font-size:1.46rem;letter-spacing:-.02em;text-align:left;margin:.6rem 0 .25rem}
 .hotel p,.hotel a,.sourceLink{font-size:.94rem}
 .hotel img{width:100%;aspect-ratio:1.58;object-fit:cover}
 .hotel .rating{color:var(--rust);font-size:.85rem;letter-spacing:.035em;margin-top:.7rem;font-weight:600}
@@ -36,15 +38,15 @@ nav button[aria-pressed=true],nav button:hover{background:var(--linen);color:var
 #map{height:clamp(440px,44vw,570px);position:relative;overflow:hidden;background:#d9e1d0;touch-action:pan-y}
 #map .tile{position:absolute;filter:sepia(.13) saturate(.75)}
 #map .pin{position:absolute;display:flex;align-items:center;gap:1px;z-index:2;box-shadow:0 2px 5px #20251856;border-radius:20px;background:#fff9e8;padding:2px}
-.pin a,.key b,.key i{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:100%;color:#fff;font:600 14px system-ui;text-decoration:none;background:var(--ink)}
+.pin a,.key b,.key i{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:100%;color:#fff;font:600 14px Inter,Arial,sans-serif;text-decoration:none;background:var(--ink)}
 .pin a.end,.key b{background:var(--rust);border-radius:4px}
 .pin a:hover,.pin a:focus-visible{background:#121d18;transform:scale(1.13)}
 #map .pin:focus-within,#map .pin:hover{z-index:4}
 #map .leader{background:#393d2c;position:absolute;height:1.6px;transform-origin:left center}
 #map .dot{background:#773b20;border-radius:50%;border:1px solid white;position:absolute;width:9px;height:9px;transform:translate(-50%,-50%)}
 .zoom{position:absolute;top:10px;left:10px;z-index:5;display:grid;box-shadow:0 1px 5px #151c1644}
-.zoom button{background:#fffaf0;width:40px;height:40px;font:24px system-ui;border:none;border-bottom:1px solid #ddd}
-.osm{position:absolute;right:0;bottom:0;background:#fff;padding:1px 5px;font:12px system-ui;z-index:5}
+.zoom button{background:#fffaf0;width:40px;height:40px;font:24px Inter,Arial,sans-serif;border:none;border-bottom:1px solid #ddd}
+.osm{position:absolute;right:0;bottom:0;background:#fff;padding:1px 5px;font:12px Inter,Arial,sans-serif;z-index:5}
 .key{margin:1.4rem 0 .7rem;gap:.8rem}
 .key span{display:flex;gap:.35rem;align-items:center}
 #directory{gap:.65rem 1rem;margin:1.2rem auto;max-width:950px}
@@ -53,7 +55,7 @@ article:before{content:'';height:19px;width:185px;display:block;margin:0 auto 2r
 .label{text-align:center;color:var(--rust);margin-bottom:.55rem}
 .meta{gap:.45rem 1.5rem;margin:1rem 0;color:var(--rust);font-weight:600}
 .point{scroll-margin:20px;margin:2.55rem 0}
-h4{font-size:clamp(1.7rem,3.8vw,2.7rem);max-width:740px;margin:0 auto 1rem;letter-spacing:-.025em}
+h4{font-size:clamp(1.45rem,3.3vw,2.4rem);max-width:740px;margin:0 auto 1rem;letter-spacing:-.025em}
 h4 small{color:var(--rust);font-size:.63em;font-style:italic;vertical-align:middle;margin-right:.7rem}
 figure{margin:1.3rem auto}
 .gallery{display:grid;position:relative;gap:8px;grid-template-columns:1fr;border:5px solid #fffaf0;box-shadow:0 3px 14px #49310c22;background:#fffaf0}
@@ -63,7 +65,7 @@ figure{margin:1.3rem auto}
 .gallery{height:clamp(270px,48vw,595px)}
 .photo img{object-fit:cover;width:100%;height:100%;display:block;position:absolute;inset:0}
 figcaption{text-align:center;font-size:.89rem;margin:.75rem auto;color:#5a5846}
-.prev,.next,#close{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff99;color:white;background:#14221eb8;font:36px/1 Georgia;width:44px;height:44px;border-radius:50%;padding:0 0 5px;z-index:3}
+.prev,.next,#close{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff99;color:white;background:#14221eb8;font:36px/1 Inter,Arial,sans-serif;width:44px;height:44px;border-radius:50%;padding:0 0 5px;z-index:3}
 .prev{left:10px}.next{right:10px}
 #close{top:12px;right:12px;transform:none;font-size:29px}
 dialog{background:#101b18;color:#fff8e6;border:none;margin:auto;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none}
@@ -90,7 +92,7 @@ footer a{color:#f3dbad}footer a:hover{color:white}
 }
 @media(max-width:540px){
  #hotels{grid-template-columns:1fr}
- .hotel h3{font-size:1.55rem}
+ .hotel h3{font-size:1.4rem}
  #map{height:410px}
  nav button{padding:.37rem .67rem}
  .intro,.story{text-align:left}
@@ -112,14 +114,17 @@ h4{scroll-margin-top:1.5rem}
 
 header{min-height:480px}
 header>div{padding-inline:26px}
-.summary{max-width:720px;margin:clamp(20px,4vh,42px) auto 0;font-size:clamp(17px,1.7vw,23px);line-height:1.45;text-shadow:0 1px 5px #071911,0 1px 18px #011510;text-wrap:pretty}
+.summary{max-width:720px;margin:clamp(20px,4vh,42px) auto 0;font-size:clamp(15px,1.55vw,20px);line-height:1.45;text-shadow:0 1px 5px #071911,0 1px 18px #011510;text-wrap:pretty}
 .gallery.carousel{grid-template-rows:minmax(0,1fr);touch-action:pan-y pinch-zoom}
 .gallery.carousel .photo{display:block;height:100%;width:100%}
 .gallery.trio{grid-template-rows:repeat(2,minmax(0,1fr))}
 @media(max-width:540px){
- h1{font-size:11.2vw}
+ h1{font-size:9.25vw}
  header p{font-size:3.1vw}
  .gallery.trio{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:2fr 1fr;height:92vw;gap:4px}
  .gallery.trio .photo:first-child{grid-row:1;grid-column:span 2}
  .summary{max-width:34ch}
 }
+
+.label{font-family:Petale,Inter,Arial,sans-serif;font-weight:700}
+h1{white-space:nowrap}
