@@ -1,181 +1,179 @@
-'use strict';
-const $=s=>document.querySelector(s),link=([t,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
-const urls=["https://ostrovok.ru/hotel/russia/kabardino-balkar_republic_tegenekli/mid8748771/elbrus_plaza_hotel/","https://ostrovok.ru/hotel/russia/terskol/mid8869519/otel_moon/","https://ostrovok.ru/hotel/russia/southern_russia_elbrus/mid7809870/sky_elbrus_hotel/","https://ostrovok.ru/hotel/russia/kabardino-balkar_republic_tegenekli/mid11176522/safina_complex_aparthotel/","https://ostrovok.ru/hotel/russia/terskol/mid7727621/ozon_7_vershin/","https://ostrovok.ru/hotel/russia/kabardino-balkar_republic_tegenekli/mid9990856/ozon_village/"];
-const hotels=[
-['Эльбрус Плаза','Тегенекли, ул. Балкарская, 36а','9,2','14 отзывов','7 000'],
-['Moon Hotel','Терскол, ул. Баксанская, 19','8,6','18 отзывов','8 877'],
-['Скай Эльбрус','Эльбрус, ул. Эльбрусская, 34','9,3','22 отзыва','9 901'],
-['Сафина','Тегенекли, ул. С. Э. Хаджиева, 31','8,7','9 отзывов','5 173'],
-['Ozon Семь вершин','Терскол, Иткол, 9а','9,0','53 отзыва','12 824'],
-['Ozon Village','Тегенекли, ул. Балкарская, 1а, стр. 1','9,6','4 отзыва','29 689']];
-const passport=n=>'https://base.garant.ru/414840'+n+'/';
-const eco='https://ecotropy.ru/catalog/kabardino-balkariya/cheget-polyana-narzanov/',valley='https://geomerid.com/ru/place/ushele-reki-adyl-su-prielbrysie/overview/',che='https://33ways.ru/rossija/cheget/',liftReport='https://www.tourister.ru/responses/id_47508';
-const days=[
-['От Чегета до Поляны Нарзанов',3,'3 км в одну сторону','Экотропа длиной 3 км соединяет поляну Чегет с Поляной Нарзанов. Большая часть пути проходит по сосновому лесу вдоль реки Баксан. Из-за небольшого перепада высот тропа подходит для первого дня в горах.',[['Описание экотропы',eco],['Паспорт маршрута',passport(989)]]],
-['К слиянию Шхельды и Адыл-Суу',4,'Туда и обратно','Маршрут начинается в селе Эльбрус и проходит по ущелью Адыл-Суу до альплагеря «Шхельда». Неподалёку от лагеря сливаются две горные реки. Обратный путь проходит по той же дороге.',[['Ущелье Адыл-Суу',valley],['История альплагеря','https://alpfederation.ru/news/3440/']]],
-['К водопаду Терскол',6,'7,8 км туда и обратно','Тропа к водопаду начинается в селе Терскол и идёт вдоль реки. В верхней части ущелья с тропы виден ледник Терскол. Длина маршрута в обе стороны составляет 7,8 км.',[['Паспорт маршрута',passport(853)],['О водопаде','https://kavkaz.travel/attractions/121/vodopad-terskol']]],
-['День отдыха',0,'','На пятый день запланирован поход к озеру Донгуз-Орун-Кёль — самый физически сложный маршрут за неделю. Накануне рекомендуется отдохнуть и восстановить силы, особенно тем, кто не привык к горным походам.',[]],
-['К озеру Донгуз-Орун-Кёль',8,'9,4 км туда и обратно','Пеший маршрут к озеру начинается на поляне Чегет. Расстояние до озера составляет 4,7 км. Значительная часть пути проходит в гору, а спуск к поляне идёт по той же тропе.',[['Паспорт маршрута',passport(993)],['Пешком с гидом из Нальчика','https://experience.tripster.ru/experience/123819/']]],
-['От Джантугана до Рысьего урочища',4,'3,8 км туда и обратно','От альпбазы «Джантуган» тропа идёт вдоль реки Адыл-Суу до моста в Рысьем урочище. Расстояние от базы до моста составляет 1,9 км. На этом участке открывается вид на ледники в верховьях долины.',[['Паспорт маршрута',passport(985)],['Река Адыл-Суу','https://geomerid.com/ru/place/reka-adyl-su-prielbrusie/overview/']]],
-['На Чегет по канатной дороге',2,'Две очереди кресельной дороги','Канатная дорога начинается на поляне Чегет. Сначала кресла проходят над сосновым лесом, затем над открытым склоном. На средней станции можно сделать остановку у кафе «Ай» и пересесть на подъёмник до верхней смотровой площадки.',[['Станции и схема подъёма',che],['Фотографии подъёма',liftReport]]]];
-const stops=[
-[1,'Начало экотропы на Чегете',43.24803,42.52682,'Указатель на Поляну Нарзанов находится у края соснового леса. Вдоль тропы есть места для отдыха, а на открытых участках виден Баксан.',[['eco3','Лесная часть экотропы'],['eco6','Указатель на тропе'],['eco1','Место для привала']]],
-[1,'Поляна Нарзанов',43.2473,42.5599,'На поляне из-под земли выходят минеральные источники. В воде содержится железо. При контакте с воздухом оно окисляется, и на камнях у источников образуется рыжий налёт.',[['eco7','Вода источника и охристые камни'],['eco2','Баксан вдоль экотропы']]],
-[2,'Вход в ущелье Адыл-Суу',43.248017,42.637223,'В селе Эльбрус река Адыл-Суу впадает в Баксан. Отсюда дорога уходит в боковое ущелье. На его склонах растут сосны, а вдоль русла лежат крупные валуны.',[['adyl.jpg','Долина Адыл-Суу'],['lower','Камни в нижней части ущелья Адыл-Суу']]],
-[2,'У слияния Шхельды и Адыл-Суу',43.2282,42.6529,'У альплагеря река Шхельда впадает в Адыл-Суу. Обе реки берут начало у ледников Главного Кавказского хребта. В 1946 году здесь открылся альплагерь «Шхельда», один из центров подготовки альпинистов на Кавказе.',[['river','Шхельда в сосновом лесу перед впадением в Адыл-Суу'],['fork','Адыл-Суу у слияния с Шхельдой'],[300,'Тропа в ущелье Шхельды']]],
-[3,'Вход в ущелье Терскол',43.2617,42.5151,'От села дорога поднимается по долине Терскола. В начале пути со склонов ущелья видны горы на противоположном берегу Баксана. Выше по течению лес сменяется горными лугами.',[[202,'Вид из ущелья Терскол'],[219,'Дом с дерновой крышей в ущелье Терскол'],[213,'Тропа к верховьям реки']]],
-[3,'Река Терскол у моста',43.288862,42.507096,'Пешеходный мост находится примерно в 3,4 км от начала тропы. От моста до водопада остаётся чуть больше 500 м. На этом участке хорошо видны русло Терскола и край ледника.',[[226,'Русло реки в верховьях Терскола'],[201,'Каменистый участок тропы'],[216,'Подход к водопаду по долине']]],
-[3,'Водопад Терскол',43.288672,42.500221,'За струями воды видны вертикальные базальтовые столбы. Они образовались при остывании лавы, когда порода уменьшалась в объёме и растрескивалась.',[[225,'Базальтовые столбы за струями водопада'],[224,'Водопад со стороны долины'],[223,'Поток на склоне ущелья Терскол'],['terskol.jpg','Цветущие рододендроны у водопада']]],
-[5,'Озеро Донгуз-Орун-Кёль',43.224671,42.49341,'Озеро находится между склонами Чегета и массивом Донгузорун. Талые воды приносят с ледников мелкие частицы горных пород. Эти частицы рассеивают свет и придают воде бирюзовый оттенок.',[[111,'Озеро с тропы на склоне Чегета'],[112,'Мелководье у берега'],['lake.jpg','Панорама озера Донгуз-Орун-Кёль']]],
-[6,'От базы «Джантуган»',43.218855,42.693285,'Тропа начинается у верхней границы альпбазы. С неё видна одноимённая гора Джантуган. Среди соседних вершин она выделяется пирамидальной формой.',[['peak','Гора Джантуган над Адыл-Суу'],[6,'Тропа вдоль Адыл-Суу'],[5,'Участок тропы у реки'],[3,'Ледники над долиной']]],
-[6,'Рысье урочище',43.216579,42.712833,'У моста в Рысьем урочище река Адыл-Суу образует каскад на каменных уступах. Выше по течению в реку поступает талая вода ледника Башкара. От моста маршрут ведёт обратно к альпбазе.',[[0,'Верховья Адыл-Суу'],['cascade','Каскад на Адыл-Суу'],[9,'Ручей на пути к урочищу'],[8,'Вода между валунами']]],
-[7,'Средняя станция «Чегет-2»',43.241413,42.507133,'На высоте около 2 750 м находится круглое кафе «Ай». С площадки рядом с ним видны Баксанское ущелье и посёлок Терскол. В ясную погоду над противоположным склоном хорошо видны обе вершины Эльбруса.',[['cheget-11','Станция «Чегет-2»'],['cheget-12','Кафе «Ай»'],['cheget-13','Баксанское ущелье со средней станции']]],
-[7,'Верхняя смотровая площадка «Чегет-3»',43.241004,42.497510,'На высоте около 3 000 м заканчивается вторая очередь кресельной дороги. Это самая высокая смотровая площадка на летнем маршруте. Отсюда видны скалистые вершины Чегета, а за Баксанским ущельем — Эльбрус и ледники на его южном склоне.',[['cheget-19','Панорама со станции «Чегет-3»'],['cheget-20','Склоны Чегета у верхней станции'],['cheget-15','Южный склон Эльбруса']]]];
-const src=id=>'assets/'+(typeof id==='number'?'saga-'+id+'.avif':id.includes('.')?id:id+'.avif');
-const view=$('#viewer'),groups=[];
-let active,offset;
-function show(delta){
- offset=(offset+delta+active.length)%active.length;
- const [id,title]=active[offset];
- $('#slide').innerHTML='<img src="'+src(id)+'" alt="'+title+'">';
- $('#viewer p').textContent=(offset+1)+' / '+active.length+' · '+title;
+@font-face{font-family:'Poiret One';src:url('assets/fonts/PoiretOne.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Evolventa;src:url('assets/fonts/Evolventa-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Evolventa;src:url('assets/fonts/Evolventa-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+:root{
+ color-scheme:dark;
+ --night:#132638;
+ --ridge:#192f43;
+ --pine:#102c2e;
+ --snow:#f4f8fa;
+ --text:#e2ecf1;
+ --mist:#b9ceda;
+ --ice:#b9d6f2;
+ --sage:#a9d2c2;
+ --sand:#dfc4a3;
+ --mount:#d8e3e5;
+ --line:#698599;
+ --marker:#234967;
+ --trail:#206051;
 }
-function swipe(el,move){
- let x,y;
- el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
- el.addEventListener('touchend',e=>{let t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-y)*1.5)move(dx<0?1:-1)},{passive:true})
-}
-$('#close').onclick=()=>view.close();
-$('#viewer .prev').onclick=()=>show(-1);
-$('#viewer .next').onclick=()=>show(1);
-view.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)};
-swipe(view,show);
-function photo(group,i){
- const [id,name]=groups[group][i];
- return `<button class="photo" data-group="${group}" data-n="${i}" aria-label="Увеличить — ${name}"><img loading="lazy" src="${src(id)}" alt="${name}"></button>`
-}
-document.addEventListener('click',e=>{
- const btn=e.target.closest('.photo');if(!btn)return;
- active=groups[btn.dataset.group];offset=Number(btn.dataset.n);show(0);view.showModal()
-});
-function gallery(items,collage=false){
- const g=groups.push(items)-1;
- if(collage)return `<figure><div class="gallery trio">${items.map((_,i)=>photo(g,i)).join('')}</div><figcaption>${items.map(item=>item[1]).join(' · ')}</figcaption></figure>`;
- return `<figure><div class="gallery carousel" data-g="${g}">${photo(g,0)}<button class="prev" aria-label="Предыдущий кадр">‹</button><button class="next" aria-label="Следующий кадр">›</button></div><figcaption aria-live="polite">1 / ${items.length} · ${items[0][1]}</figcaption></figure>`
-}
-const order=[5,2,0,4,3,1];
-groups.push(order.map(i=>['hotel'+i,hotels[i][0]]));
-$('#hotels').innerHTML=order.map((i,n)=>{
- const [t,addr,r,reviews,price]=hotels[i];
- return `<div class="hotel">${photo(0,n)}<p class="rating">★★★★　${r} / 10 · ${reviews}</p><h3>${t}</h3><p>${addr}</p><p class="cost">от ${price} ₽ за ночь · 1 гость</p>${link(['Забронировать',urls[i]])}</div>`
-}).join('');
+html{background:var(--night)}
+body{margin:0;color:var(--text);background:var(--night) url('assets/paper.png');font:17px/1.6 Evolventa,Arial,sans-serif}
+main{background:linear-gradient(180deg,#192f43a8,transparent 90rem),linear-gradient(0deg,#143136b3,transparent 105rem)}
+::selection{background:var(--sage);color:#102633}
+h1,h2,h3,h4{color:var(--snow)}
+a{color:var(--ice);text-underline-offset:.2em;text-decoration-color:#8eb1cd}
+a:hover{color:var(--snow);text-decoration-color:var(--sage)}
+button{color:inherit;font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+header{height:92svh;min-height:430px;position:relative;background:radial-gradient(ellipse at center,transparent 36%,#06172980 100%),linear-gradient(#0c20378c,#0d2137a8 40%,#0b21341c 79%,#11253761),var(--ridge) url('assets/saga-213.avif') center 53%/cover;color:var(--snow);text-align:center;display:grid;align-items:start;padding-top:13svh;text-shadow:0 2px 18px #081629a6}
+header:before{content:'';position:absolute;inset:18px;border:1px solid #d8e3e5a6;outline:1px solid #d8e3e550;outline-offset:5px;pointer-events:none}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:'Poiret One',Evolventa,Arial,sans-serif;font-weight:400;overflow-wrap:anywhere;line-height:1.12;text-wrap:balance}
+h1{font-size:min(12vw,10rem);letter-spacing:-.012em;width:fit-content;margin-inline:auto;transform:scaleX(1.16)}
+header p,.label,.key,nav,.note,#directory,.meta,.sourceLink,figcaption,.hotel p,.hotel a,footer p,footer li,dialog p{font-family:Evolventa,Arial,sans-serif}
+header p,.label{text-transform:uppercase;letter-spacing:.21em;font-size:clamp(.78rem,1.35vw,1.06rem);font-weight:600}
+header p{color:#d8e8f4;margin-top:1.3rem}
+header:after,footer:before{content:"";position:absolute;bottom:-6px;left:0;right:0;height:18px;background:var(--pine) url("assets/band.svg?v=9") center/auto 18px;border-block:2px solid #81a397}
+.wrap{width:min(1120px,91%);margin:auto}
+section.wrap{padding-top:clamp(57px,7vw,98px)}
+h2,h3{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:-.015em;text-align:center}
+.intro,.story{max-width:740px;margin:1.3rem auto 1.8rem;font-size:clamp(1rem,1.65vw,1.14rem)}
+.intro{text-align:center}
+#hotels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 25px}
+.hotel{display:flex;flex-direction:column;align-items:start}
+.hotel h3{font-size:1.78rem;letter-spacing:0;text-align:left;margin:.6rem 0 .25rem}
+.hotel p,.hotel a,.sourceLink{font-size:.94rem}
+.hotel img{width:100%;aspect-ratio:1.58;object-fit:cover}
+.hotel .rating{color:var(--sand);font-size:.85rem;letter-spacing:.035em;margin-top:.7rem;font-weight:600}
+.hotel .cost{color:var(--snow);margin:.5rem 0 .25rem;font-weight:650}
+.note{font-size:.91rem;line-height:1.6;color:var(--mist);margin:.9rem auto;max-width:800px;text-align:center}
 
-$('#journal').innerHTML=days.map(([title,rating,distance,story,refs],idx)=>{
- const d=idx+1;
- if(d===4)return `<article id="day4"><p class="label">День 4</p><h3>${title}</h3><p class="story">${story}</p></article>`;
- return `<article id="day${d}"><p class="label">День ${d}</p><h3>${title}</h3><div class="meta"><span>${distance}</span><span>Сложность ${rating} из 10</span></div><p class="story">${story}</p>
- ${d===7?gallery([[109,'Канатная дорога у поляны Чегет'],['cheget-7','Подъём над сосновым лесом'],['cheget-10','Кресельные подъёмники на открытом склоне'],['cheget-14','Вторая очередь канатной дороги']]):d===5?gallery([[103,'Подъём по склону Чегета'],[104,'Тропа на открытом склоне'],[107,'Снежные вершины над долиной'],[106,'Вид на долину с тропы']]):''}
- ${stops.map(([day,name,lat,lon,p,pics],i)=>day===d?`<section class="point"><h4 id="stop${i+1}"><small>№ ${i+1}</small>${name}</h4>${gallery(pics,[4,8,11,12].includes(i+1))}<p class="story">${p}</p></section>`:'').join('')}
- <div class="resources sourceLink">${refs.map(link).join('')}<a href="#map-section" data-back="${d}">К карте ↑</a></div></article>`
-}).join('');
-for(const el of document.querySelectorAll('.carousel')){
- const g=el.dataset.g, items=groups[g], button=el.querySelector('.photo'), image=button.querySelector('img');
- let current=0;
- function move(delta){
-  current=(current+delta+items.length)%items.length;
-  const [id,title]=items[current];
-  button.dataset.n=current;
-  button.setAttribute('aria-label','Увеличить — '+title);
-  image.src=src(id);image.alt=title;
-  el.nextElementSibling.textContent=(current+1)+' / '+items.length+' · '+title;
- }
- el.querySelector('.prev').onclick=()=>move(-1);
- el.querySelector('.next').onclick=()=>move(1);
- el.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};
- swipe(el,move);
+nav,.key,.meta,#directory{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;align-items:center;font-size:.95rem}
+nav{margin:1rem auto}
+nav button{background:transparent;padding:.43rem .95rem;border:1px solid var(--line);border-radius:0;appearance:none}
+nav button:hover{background:#25475a;border-color:var(--ice);color:var(--snow)}
+nav button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#102c2e}
+.mapbox{position:relative;border:5px solid var(--mount);outline:1px solid var(--line);box-shadow:0 6px 20px #040f2066}
+#map{height:clamp(440px,44vw,570px);position:relative;overflow:hidden;background:#bacdc9;touch-action:pan-y}
+#map .tile{position:absolute;filter:saturate(.72) brightness(.92)}
+#map .pin{position:absolute;display:flex;align-items:center;gap:1px;z-index:2;box-shadow:0 2px 5px #04142866;border-radius:0;background:var(--mount);padding:2px}
+.pin a,.key b,.key i{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:100%;color:#fff;font:600 14px Evolventa,Arial,sans-serif;text-decoration:none;background:var(--marker)}
+.pin a.flag,.key b.flag{position:relative;isolation:isolate;width:36px;border-radius:0;background:transparent;font-weight:700}
+.flag::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--trail);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%)}
+.flag.start{padding-left:7px}
+.flag.finish{padding-right:7px}
+.flag.finish::before{transform:scaleX(-1)}
+.pin a.flag:is(:hover,:focus-visible)::before{background:#091f31}
+.key b.flag{filter:drop-shadow(0 0 1px #bde8df)}
+.pin a:not(.flag):is(:hover,:focus-visible){background:#091f31;transform:scale(1.08)}
+#map .pin:focus-within,#map .pin:hover{z-index:4}
+#map .leader{background:#173344;position:absolute;height:1.6px;transform-origin:left center}
+#map .dot{background:var(--trail);border-radius:50%;border:1px solid white;position:absolute;width:9px;height:9px;transform:translate(-50%,-50%)}
+.zoom{position:absolute;top:10px;left:10px;z-index:5;display:grid;box-shadow:0 1px 5px #05162355}
+.zoom button{border-radius:0;appearance:none;color:var(--night);background:var(--snow);width:40px;height:40px;font:24px Evolventa,Arial,sans-serif;border:none;border-bottom:1px solid #b7cbd4}
+.zoom button:hover{background:var(--sage)}
+.osm,.osm:hover{color:var(--night)}
+.osm{position:absolute;right:0;bottom:0;background:#fff;padding:1px 5px;font:12px Evolventa,Arial,sans-serif;z-index:5}
+.key{margin:1.4rem 0 .7rem;gap:.8rem}
+.key span{display:flex;gap:.35rem;align-items:center}
+#directory{gap:.65rem 1rem;margin:1.2rem auto;max-width:950px}
+article{padding:3rem 0 1rem;scroll-margin-top:0}
+.key i{outline:1px solid #a9c5cf}
+.prev:hover,.next:hover,#close:hover{background:#143c3c}
+article:before{content:'';height:19px;width:185px;display:block;margin:0 auto 2rem;background:url('assets/band.svg?v=9') center/auto 19px}
+.label{text-align:center;color:var(--sand);margin-bottom:.55rem}
+.meta{gap:.45rem 1.5rem;margin:1rem 0;color:var(--sage);font-weight:600}
+.point{scroll-margin:20px;margin:2.55rem 0}
+h4{font-size:clamp(1.7rem,3.65vw,2.7rem);max-width:740px;margin:0 auto 1rem;letter-spacing:-.012em}
+h4 small{color:var(--sage);font-size:.63em;font-style:normal;vertical-align:middle;margin-right:.7rem}
+figure{margin:1.3rem auto}
+.gallery{display:grid;position:relative;gap:8px;grid-template-columns:1fr;border:5px solid var(--mount);box-shadow:0 3px 14px #040f2070;background:var(--mount)}
+.gallery.trio{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.gallery.trio .photo:first-child{grid-row:span 2}
+.photo{padding:0;border:none;background:#263f4c;min-height:0;min-width:0;cursor:zoom-in;position:relative;overflow:hidden}
+.gallery{height:clamp(270px,48vw,595px)}
+.photo img{object-fit:cover;width:100%;height:100%;display:block;position:absolute;inset:0}
+figcaption{text-align:center;font-size:.89rem;margin:.75rem auto;color:var(--mist)}
+.prev,.next,#close{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #ffffff99;color:white;background:#0a1e32ca;font:36px/1 Evolventa,Arial,sans-serif;width:44px;height:44px;border-radius:50%;padding:0 0 5px;z-index:3}
+.prev{left:10px}.next{right:10px}
+#close{top:12px;right:12px;transform:none;font-size:29px}
+dialog{background:#081521;color:var(--snow);border:none;margin:auto;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none}
+dialog::backdrop{background:#081521}
+#slide{height:calc(100% - 76px);display:grid;place-items:center}
+#slide img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+dialog p{text-align:center;padding:8px 14px;font-size:.92rem}
+body:has(dialog[open]){overflow:hidden}
+.resources{display:flex;justify-content:center;gap:.7rem 1.5rem;flex-wrap:wrap;margin:1.4rem 0}
+footer{position:relative;background:var(--pine);color:var(--text);margin-top:3rem;padding:4rem 0}
+footer:before{bottom:auto;top:0}
+footer .wrap{max-width:860px}
+footer h2{text-align:left;font-size:2.5rem}
+footer h3{font-size:1.5rem;text-align:left;margin:1.8rem 0 .6rem}
+footer p,footer li{font-size:.94rem;margin-bottom:.6rem}
+footer a{color:var(--sage);text-decoration-color:#6f9c90}footer a:hover{color:white}
+@media(max-width:780px){
+ #hotels{grid-template-columns:1fr 1fr;gap:25px 14px}
+ .gallery.trio{height:65vw}
+ .gallery{height:61vw}
+ header{height:86svh;padding-top:12svh}
+ header p{letter-spacing:.16em}
+ .key{font-size:.84rem}
 }
-const park=['Правила национального парка «Приэльбрусье»','https://xn--80ab2abvfcfr1gj.xn--p1ai/rules/'];
-
-const commons='https://commons.wikimedia.org/wiki/File:';
-$('#sources').innerHTML=`<h3>Фотографии</h3>
-<p>Лагерь Сага — обложка, Шхельда, ущелье и водопад Терскол, поход к озеру Донгуз-Орун-Кёль, Джантуган и канатная дорога у поляны Чегет.</p>
-<p>${link(['Экотропы России',eco])} — лесная тропа, Баксан, указатель, место отдыха и нарзан.</p>
-<p>GeoMerid — ${link(['Шхельда',valley])}, ${link(['Джантуган, нижнее течение и каскад Адыл-Суу',days[5][4][1][1]])}.</p>
-<p>Андрей (altravel), Туристер.Ру — ${link(['«Приэльбрусье: Чегет»',liftReport])}. Фотографии подъёмников, обеих станций, кафе «Ай» и видов со смотровых площадок.</p>
-<p>Wikimedia Commons — ${link(['Долина Адыл-Суу',commons+'Адыл-Су.jpg'])} (Barbariandeagle, CC0), ${link(['Водопад Терскол',commons+'Waterfall_Terskol.jpg'])} (Lion Key) — ${link(['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'])}.</p>
-<p>${link(['Озеро Донгуз-Орун-Кёль','https://www.plantarium.ru/lang/en/page/landscape/id/78989.html'])} — Илья Михеев, Плантариум, ${link(['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'])}.</p>
-<h3>Жильё</h3><p>Фотографии, адреса, звёздность, цены и отзывы — «Островок». ${order.map(i=>link([hotels[i][0],urls[i]])).join(' · ')}</p>
-<h3>Маршруты и карта</h3><p>${link(park)} · ${link(['OpenStreetMap, участники проекта','https://www.openstreetmap.org/copyright'])}</p>${days.map((d,i)=>!d[4].length?'':'<p>День '+(i+1)+' · '+d[4].map(link).join(' · ')+'</p>').join('')}`;
-
-const map=$('#map'),filters=$('#filters'),dir=$('#directory');
-let selected=0,z,cx,cy,points;
-const project=(a,b)=>[(b+180)/360,(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2];
-const pins=stops.map(([d,t,a,b],i)=>[d,t,...project(a,b),i+1,({1:'S',2:'F',3:'S',4:'F',5:'S',7:'F',8:'F',9:'S',10:'F',12:'F'})[i+1]]);
-pins.push([5,'Поляна Чегет',...project(43.243878,42.523493),0,'S'],[7,'Нижняя станция на поляне Чегет',...project(43.245321,42.522373),0,'S']);
-filters.innerHTML=['Все маршруты',...days.map((_,i)=>i===3?'День 4 · Отдых':'День '+(i+1))].map((t,i)=>'<button data-day="'+i+'">'+t+'</button>').join('');
-const bounds=v=>[Math.min(...v),Math.max(...v)];
-function fit(day){
- selected=day;
- drag=null;
- $('#map-section').setAttribute('data-rest',String(day===4));
- map.setAttribute('aria-label',day===4?'День 4 · Отдых':'Обзорная карта Приэльбрусья');
- [...filters.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===day)));
- if(day===4){
-  points=[];
-  dir.innerHTML='';
-  map.innerHTML='<img class="rest-image" src="assets/rest.webp" alt="Котёнок с надписью «спать»" draggable="false">';
-  return;
- }
- points=pins.filter(p=>!day||p[0]===day);
- const [l,r]=bounds(points.map(p=>p[2])),[t,b]=bounds(points.map(p=>p[3]));
- cx=(l+r)/2;cy=(t+b)/2;
- z=Math.max(9,Math.min(15,Math.floor(Math.log2(Math.min((map.clientWidth-109)/(r-l),(map.clientHeight-95)/(b-t))/256))));
- dir.innerHTML=points.filter(p=>p[4]).map(([d,t,x,y,k])=>'<a href="#stop'+k+'">'+k+'. '+t+'</a>').join('');
- if(day)dir.insertAdjacentHTML('afterbegin','<a href="#day'+day+'"><b>День '+day+'</b></a>');
- draw()
+@media(max-width:540px){
+ #hotels{grid-template-columns:1fr}
+ .hotel h3{font-size:1.68rem}
+ #map{height:410px}
+ nav button{padding:.37rem .67rem}
+ .intro,.story{text-align:left}
+ .gallery.carousel{height:65vw}
+ .gallery .photo{width:100%;height:100%}
+ 
+ .prev,.next{width:37px;height:37px;font-size:30px}
+ .meta{gap:.4rem 1rem;font-size:.89rem}
 }
-function draw(){
- const w=map.clientWidth,h=map.clientHeight,scale=256*2**z,left=cx*scale-w/2,top=cy*scale-h/2,boxes=[];
- let base='',lines='',markers='';
- for(let i=Math.floor(left/256);i*256<left+w;i++)for(let j=Math.floor(top/256);j*256<top+h;j++)
- base+='<img class="tile" alt="" draggable="false" width="256" height="256" src="https://tile.openstreetmap.org/'+z+'/'+i+'/'+j+'.png" style="left:'+(i*256-left)+'px;top:'+(j*256-top)+'px">';
- const xy=([,,x,y])=>[x*scale-left,y*scale-top];
- for(let d=1;d<=7;d++){
- const route=points.filter(p=>p[0]===d).sort((a,b)=>Number(b[5]==='S')-Number(a[5]==='S')).map(xy);
- if(route.length>1)lines+='<polyline points="'+route.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#234967" stroke-width="2.6" stroke-dasharray="4 5"/>'
- }
- for(const p of points){
- const [d,t,,,k,code]=p,[x,y]=xy(p);if(x<0||x>w||y<0||y>h)continue;
- const width=4+(code?36:0)+(k?29:0)+(code&&k?1:0);
- let a,b,placed=false;
- for(let radius=0;radius<600&&!placed;radius+=9)for(let s=0;s<24;s++){
- const angle=Math.PI*s/12;
- a=x+Math.sin(angle)*radius-width/2;b=y-Math.cos(angle)*radius-16;
- if(a<3||a+width>w-3||b<4||b>h-53||(a<54&&b<136)||boxes.some(([u,v,f])=>Math.abs(v-b)<38&&a+width+4>u&&u+f+4>a))continue;
- placed=true;break
- }
- boxes.push([a,b,width]);
- const dx=a+width/2-x,dy=b+16-y;
- markers+=`<i class="leader" style="left:${x}px;top:${y}px;width:${Math.hypot(dx,dy)}px;transform:rotate(${Math.atan2(dy,dx)}rad)"></i><i class="dot" style="left:${x}px;top:${y}px"></i><div class="pin" style="left:${a}px;top:${b}px">`;
- const label='День '+d+' · '+(code==='S'?'Старт':'Финиш')+' · '+t;
- const flag=code?`<a class="flag ${code==='S'?'start':'finish'}" title="${label}" aria-label="${label}" href="#day${d}">${code}</a>`:'';
- const stop=k?`<a href="#stop${k}" title="${t}" aria-label="${k}. ${t}">${k}</a>`:'';
- markers+=code==='F'?stop+flag:flag+stop;
- markers+='</div>';
- }
- map.innerHTML=base+'<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0">'+lines+'</svg>'+markers;
-}
-filters.onclick=e=>{if(e.target.hasAttribute('data-day'))fit(+e.target.dataset.day)};
-document.querySelectorAll('[data-back]').forEach(el=>el.onclick=()=>fit(+el.dataset.back));
-document.querySelectorAll('.zoom button').forEach((el,i)=>el.onclick=()=>{if(i===2)return fit(selected);z=Math.max(9,Math.min(17,z+(i?-1:1)));draw()});
-let drag;
-map.onpointerdown=e=>{if(selected===4||e.target.closest('a'))return;map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
-map.onpointermove=e=>{if(!drag)return;cx=drag[2]-(e.clientX-drag[0])/(256*2**z);cy=drag[3]-(e.clientY-drag[1])/(256*2**z);draw()};
-map.onpointerup=map.onpointercancel=()=>drag=null;
-new ResizeObserver(()=>fit(selected)).observe(map);fit(0);
-if(/^#(stop|day)\d+$/.test(location.hash))$(location.hash)?.scrollIntoView();
+.hotel .photo{width:100%;aspect-ratio:1.55}
+.hotel .photo img{height:100%}
+.hotel:nth-child(5) img,.hotel:nth-child(6) img{object-position:center 55%}
+.hotel .cost{margin-top:auto;padding-top:.45rem}
+#slide{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#map{cursor:grab;user-select:none}#map:active{cursor:grabbing}
+h4{scroll-margin-top:1.5rem}
+@media(min-width:781px){#map{touch-action:none}}
 
 
-#map-section[data-rest="true"] :is(.zoom,.osm,.key,#directory){display:none}
-#map-section[data-rest="true"] #map{cursor:default;touch-action:auto}
-#map .rest-image{display:block;width:100%;height:100%;object-fit:fill}
+header{min-height:480px}
+header>div{padding-inline:26px;min-width:0}
+.summary{max-width:720px;margin:clamp(20px,4vh,42px) auto 0;font-size:clamp(15px,1.55vw,20px);line-height:1.45;text-shadow:0 1px 5px #061426,0 1px 18px #071726;text-wrap:pretty}
+.gallery.carousel{grid-template-rows:minmax(0,1fr);touch-action:pan-y pinch-zoom}
+.gallery.carousel .photo{display:block;height:100%;width:100%}
+.gallery.trio{grid-template-rows:repeat(2,minmax(0,1fr))}
+@media(max-width:540px){
+ h1{font-size:11.65vw}
+ header p{font-size:3.1vw}
+ .gallery.trio{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:2fr 1fr;height:92vw;gap:4px}
+ .gallery.trio .photo:first-child{grid-row:1;grid-column:span 2}
+ .summary{max-width:34ch}
+}
+
+.label{font-family:'Poiret One',Evolventa,Arial,sans-serif;font-weight:400}
+h1{white-space:nowrap;text-shadow:0 2px 6px #071827cc,0 0 24px #0c1e30}
+h2,h3,h4,.label{-webkit-text-stroke:.042em currentColor}
+h1{-webkit-text-stroke:.036em currentColor}
+.summary,.story,.intro{letter-spacing:-.013em}
+.label{font-size:1.1rem;letter-spacing:.13em}
+footer h3{font-size:1.8rem}
+@media(max-width:540px){.summary{line-height:1.43}.label{font-size:1rem}header p{font-size:3.2vw}}
+
+/* Панорама верхней станции целиком, под ней два вида со смотровой. */
+#stop12 + figure .gallery.trio{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto}
+#stop12 + figure .photo:first-child{grid-column:1/-1;grid-row:1;aspect-ratio:1720/797}
+#stop12 + figure .photo{width:100%;height:auto;aspect-ratio:1.45}
+#stop12 + figure .photo:first-child img{object-fit:contain;background:var(--mount)}
+#day4{max-width:790px;margin-inline:auto}
+#day4 .story{margin-bottom:0}
+.gallery.carousel img[src*="saga-225"],.gallery.carousel img[src*="saga-202"],.gallery.carousel img[src*="saga-107"],.gallery.carousel img[src*="cheget-14"]{object-position:center 25%}
+.gallery.carousel img[src*="saga-109"]{object-position:center 42%}
+@media(min-width:781px){.gallery.carousel{height:auto;aspect-ratio:1.68}}
+@media(max-width:540px){#stop12 + figure .photo:not(:first-child){aspect-ratio:1.26}}
