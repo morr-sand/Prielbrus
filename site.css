@@ -198,3 +198,6 @@ footer h3{font-size:1.8rem}
 .gallery.carousel img[src*="saga-109"]{object-position:center 42%}
 @media(min-width:781px){.gallery.carousel{height:auto;aspect-ratio:1.68}}
 @media(max-width:540px){#stop12 + figure .photo:not(:first-child){aspect-ratio:1.26}}
+
+.gallery.carousel img[src*="bridges.avif"]{object-position:center 72%}
+.gallery.carousel img[src*="eco6.avif"]{object-position:center 65%}
