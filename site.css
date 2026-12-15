@@ -135,3 +135,15 @@ h1{-webkit-text-stroke:.036em currentColor}
 .label{font-size:1.1rem;letter-spacing:.13em}
 footer h3{font-size:1.8rem}
 @media(max-width:540px){.summary{line-height:1.43}.label{font-size:1rem}header p{font-size:3.2vw}}
+
+/* Панорама верхней станции целиком, под ней два вида со смотровой. */
+#stop12 + figure .gallery.trio{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto}
+#stop12 + figure .photo:first-child{grid-column:1/-1;grid-row:1;aspect-ratio:1720/797}
+#stop12 + figure .photo{width:100%;height:auto;aspect-ratio:1.45}
+#stop12 + figure .photo:first-child img{object-fit:contain;background:#fffaf0}
+#day4{max-width:790px;margin-inline:auto}
+#day4 .story{margin-bottom:0}
+.gallery.carousel img[src*="saga-225"],.gallery.carousel img[src*="saga-202"],.gallery.carousel img[src*="saga-107"],.gallery.carousel img[src*="cheget-14"]{object-position:center 25%}
+.gallery.carousel img[src*="saga-109"]{object-position:center 42%}
+@media(min-width:781px){.gallery.carousel{height:auto;aspect-ratio:1.68}}
+@media(max-width:540px){#stop12 + figure .photo:not(:first-child){aspect-ratio:1.26}}
