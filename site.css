@@ -52,21 +52,27 @@ h2,h3{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:-.015em;text-align:center}
 
 nav,.key,.meta,#directory{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;align-items:center;font-size:.95rem}
 nav{margin:1rem auto}
-nav button{background:transparent;padding:.43rem .95rem;border:1px solid var(--line);border-radius:3px}
+nav button{background:transparent;padding:.43rem .95rem;border:1px solid var(--line);border-radius:0;appearance:none}
 nav button:hover{background:#25475a;border-color:var(--ice);color:var(--snow)}
 nav button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#102c2e}
 .mapbox{position:relative;border:5px solid var(--mount);outline:1px solid var(--line);box-shadow:0 6px 20px #040f2066}
 #map{height:clamp(440px,44vw,570px);position:relative;overflow:hidden;background:#bacdc9;touch-action:pan-y}
 #map .tile{position:absolute;filter:saturate(.72) brightness(.92)}
-#map .pin{position:absolute;display:flex;align-items:center;gap:1px;z-index:2;box-shadow:0 2px 5px #04142866;border-radius:20px;background:var(--mount);padding:2px}
+#map .pin{position:absolute;display:flex;align-items:center;gap:1px;z-index:2;box-shadow:0 2px 5px #04142866;border-radius:0;background:var(--mount);padding:2px}
 .pin a,.key b,.key i{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:100%;color:#fff;font:600 14px Evolventa,Arial,sans-serif;text-decoration:none;background:var(--marker)}
-.pin a.end,.key b{background:var(--trail);border-radius:4px}
-.pin a:hover,.pin a:focus-visible{background:#091f31;transform:scale(1.13)}
+.pin a.flag,.key b.flag{position:relative;isolation:isolate;width:36px;border-radius:0;background:transparent;font-weight:700}
+.flag::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--trail);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%)}
+.flag.start{padding-left:7px}
+.flag.finish{padding-right:7px}
+.flag.finish::before{transform:scaleX(-1)}
+.pin a.flag:is(:hover,:focus-visible)::before{background:#091f31}
+.key b.flag{filter:drop-shadow(0 0 1px #bde8df)}
+.pin a:not(.flag):is(:hover,:focus-visible){background:#091f31;transform:scale(1.08)}
 #map .pin:focus-within,#map .pin:hover{z-index:4}
 #map .leader{background:#173344;position:absolute;height:1.6px;transform-origin:left center}
 #map .dot{background:var(--trail);border-radius:50%;border:1px solid white;position:absolute;width:9px;height:9px;transform:translate(-50%,-50%)}
 .zoom{position:absolute;top:10px;left:10px;z-index:5;display:grid;box-shadow:0 1px 5px #05162355}
-.zoom button{color:var(--night);background:var(--snow);width:40px;height:40px;font:24px Evolventa,Arial,sans-serif;border:none;border-bottom:1px solid #b7cbd4}
+.zoom button{border-radius:0;appearance:none;color:var(--night);background:var(--snow);width:40px;height:40px;font:24px Evolventa,Arial,sans-serif;border:none;border-bottom:1px solid #b7cbd4}
 .zoom button:hover{background:var(--sage)}
 .osm,.osm:hover{color:var(--night)}
 .osm{position:absolute;right:0;bottom:0;background:#fff;padding:1px 5px;font:12px Evolventa,Arial,sans-serif;z-index:5}
@@ -74,7 +80,7 @@ nav button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);co
 .key span{display:flex;gap:.35rem;align-items:center}
 #directory{gap:.65rem 1rem;margin:1.2rem auto;max-width:950px}
 article{padding:3rem 0 1rem;scroll-margin-top:0}
-.key b,.key i{outline:1px solid #a9c5cf}
+.key i{outline:1px solid #a9c5cf}
 .prev:hover,.next:hover,#close:hover{background:#143c3c}
 article:before{content:'';height:19px;width:185px;display:block;margin:0 auto 2rem;background:url('assets/band.svg?v=9') center/auto 19px}
 .label{text-align:center;color:var(--sand);margin-bottom:.55rem}

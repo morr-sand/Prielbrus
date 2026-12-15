@@ -110,8 +110,8 @@ $('#sources').innerHTML=`<h3>Фотографии</h3>
 const map=$('#map'),filters=$('#filters'),dir=$('#directory');
 let selected=0,z,cx,cy,points;
 const project=(a,b)=>[(b+180)/360,(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2];
-const pins=stops.map(([d,t,a,b],i)=>[d,t,...project(a,b),i+1,({1:'А',2:'Б',3:'А',4:'Б',5:'А',7:'Б',8:'Б',9:'А',10:'Б',12:'Б'})[i+1]]);
-pins.push([5,'Поляна Чегет',...project(43.243878,42.523493),0,'А'],[7,'Нижняя станция на поляне Чегет',...project(43.245321,42.522373),0,'А']);
+const pins=stops.map(([d,t,a,b],i)=>[d,t,...project(a,b),i+1,({1:'S',2:'F',3:'S',4:'F',5:'S',7:'F',8:'F',9:'S',10:'F',12:'F'})[i+1]]);
+pins.push([5,'Поляна Чегет',...project(43.243878,42.523493),0,'S'],[7,'Нижняя станция на поляне Чегет',...project(43.245321,42.522373),0,'S']);
 filters.innerHTML=['Все маршруты',...days.map((_,i)=>i===3?'День 4 · Отдых':'День '+(i+1))].map((t,i)=>'<button data-day="'+i+'">'+t+'</button>').join('');
 const bounds=v=>[Math.min(...v),Math.max(...v)];
 function fit(day){
@@ -133,12 +133,12 @@ function draw(){
  base+='<img class="tile" alt="" draggable="false" width="256" height="256" src="https://tile.openstreetmap.org/'+z+'/'+i+'/'+j+'.png" style="left:'+(i*256-left)+'px;top:'+(j*256-top)+'px">';
  const xy=([,,x,y])=>[x*scale-left,y*scale-top];
  for(let d=1;d<=7;d++){
- const route=points.filter(p=>p[0]===d).sort((a,b)=>Number(b[5]==='А')-Number(a[5]==='А')).map(xy);
+ const route=points.filter(p=>p[0]===d).sort((a,b)=>Number(b[5]==='S')-Number(a[5]==='S')).map(xy);
  if(route.length>1)lines+='<polyline points="'+route.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#234967" stroke-width="2.6" stroke-dasharray="4 5"/>'
  }
  for(const p of points){
  const [d,t,,,k,code]=p,[x,y]=xy(p);if(x<0||x>w||y<0||y>h)continue;
- const width=k&&code?63:33;
+ const width=4+(code?36:0)+(k?29:0)+(code&&k?1:0);
  let a,b,placed=false;
  for(let radius=0;radius<600&&!placed;radius+=9)for(let s=0;s<24;s++){
  const angle=Math.PI*s/12;
@@ -149,9 +149,10 @@ function draw(){
  boxes.push([a,b,width]);
  const dx=a+width/2-x,dy=b+16-y;
  markers+=`<i class="leader" style="left:${x}px;top:${y}px;width:${Math.hypot(dx,dy)}px;transform:rotate(${Math.atan2(dy,dx)}rad)"></i><i class="dot" style="left:${x}px;top:${y}px"></i><div class="pin" style="left:${a}px;top:${b}px">`;
- const label='День '+d+' · '+(code==='А'?'Начало':'Цель')+' · '+t;
- if(code)markers+='<a class="end" title="'+label+'" aria-label="'+label+'" href="#day'+d+'">'+code+'</a>';
- if(k)markers+='<a href="#stop'+k+'" title="'+t+'" aria-label="'+k+'. '+t+'">'+k+'</a>';
+ const label='День '+d+' · '+(code==='S'?'Старт':'Финиш')+' · '+t;
+ const flag=code?`<a class="flag ${code==='S'?'start':'finish'}" title="${label}" aria-label="${label}" href="#day${d}">${code}</a>`:'';
+ const stop=k?`<a href="#stop${k}" title="${t}" aria-label="${k}. ${t}">${k}</a>`:'';
+ markers+=code==='F'?stop+flag:flag+stop;
  markers+='</div>';
  }
  map.innerHTML=base+'<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0">'+lines+'</svg>'+markers;
