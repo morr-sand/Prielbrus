@@ -134,7 +134,7 @@ function draw(){
  const xy=([,,x,y])=>[x*scale-left,y*scale-top];
  for(let d=1;d<=7;d++){
  const route=points.filter(p=>p[0]===d).sort((a,b)=>Number(b[5]==='А')-Number(a[5]==='А')).map(xy);
- if(route.length>1)lines+='<polyline points="'+route.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#994321" stroke-width="2.6" stroke-dasharray="4 5"/>'
+ if(route.length>1)lines+='<polyline points="'+route.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#234967" stroke-width="2.6" stroke-dasharray="4 5"/>'
  }
  for(const p of points){
  const [d,t,,,k,code]=p,[x,y]=xy(p);if(x<0||x>w||y<0||y>h)continue;
