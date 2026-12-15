@@ -201,3 +201,26 @@ footer h3{font-size:1.8rem}
 
 .gallery.carousel img[src*="bridges.avif"]{object-position:center 72%}
 .gallery.carousel img[src*="eco6.avif"]{object-position:center 65%}
+
+#week .intro{margin-bottom:0;text-align:left;text-wrap:pretty}
+#week .intro+.intro{margin-top:.8em}
+#week figure{max-width:980px;margin:2.2rem auto 0}
+#week figcaption{color:var(--sand);font-size:clamp(.88rem,2vw,1.04rem);text-align:center;margin:0 auto 1rem}
+.profile{--h:clamp(128px,17vw,184px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;text-align:center;color:var(--sage)}
+.profile svg{position:absolute;width:100%;height:var(--h);inset:0;pointer-events:none}
+.profile a{position:relative;padding-top:calc(var(--h) + 1rem);text-decoration:none;font-size:clamp(.75rem,2vw,1.02rem);color:var(--snow)}
+.profile a:before,.profile b{position:absolute;left:50%;top:calc(var(--h) * (1 - var(--level) / 10));transform:translate(-50%,-50%)}
+.profile a:before{content:'';width:10px;height:10px;border:2px solid var(--sage);border-radius:50%;background:var(--night)}
+.profile b{margin-top:-1.55rem;font-size:1.2rem;color:var(--ice)}
+.profile a[href="#day4"] b{margin-top:-2.8rem;font-size:.92em;color:var(--sand)}
+.profile a[href="#day4"]:before{border-color:var(--sand)}
+.profile a:is(:hover,:focus-visible):before{background:var(--sage)}
+.profile a:is(:hover,:focus-visible){color:var(--sage);text-decoration:underline}
+.profile span{display:block;color:var(--mist);font-size:.88em;line-height:1.35;margin:.3rem auto 0;max-width:8em;text-wrap:balance}
+@media(max-width:700px){
+ .profile span{display:none}
+ .profile a{font-size:clamp(.71rem,3.2vw,.92rem);line-height:1.35}
+ .profile a[href="#day4"] b{margin-top:-3.8rem}
+ .profile b{font-size:1rem;margin-top:-1.3rem}
+ .profile a:before{width:7px;height:7px}
+}
