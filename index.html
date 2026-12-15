@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный туристический маршрут по Приэльбрусью: шесть походов, свободный день и карта остановок.">
+  <title>Приэльбрусье — туристический маршрут</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./route.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#map-section">Перейти к карте</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#start">Приэльбрусье</a>
+      <nav aria-label="Основная навигация">
+        <a href="#map-section">Карта</a>
+        <a href="#days">Дни</a>
+        <a href="#stay">Жильё</a>
+      </nav>
+    </div>
+  </header>
+  <main id="start">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Кабардино-Балкария</p>
+        <h1>Приэльбрусье</h1>
+        <p class="intro">Шесть походов за неделю. От минеральных источников на Баксане до ледникового озера и панорамы с Чегета.</p>
+        <a class="action" href="#map-section">Открыть карту маршрута</a>
+      </div>
+      <a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Elbrus_from_Cheget.jpg">Фото: Дмитрий Моттль, CC BY-SA 4.0</a>
+    </section>
+    <section id="map-section" class="wrap block">
+      <p class="eyebrow">7 дней, 6 походов</p>
+      <h2>Карта остановок</h2>
+      <p class="lead">Выбери день или нажми на метку, чтобы прочитать о месте.</p>
+      <div id="map-filters" class="filters" aria-label="Фильтр карты по дням"></div>
+      <noscript>Для интерактивной карты включи JavaScript в браузере.</noscript>
+      <div class="explore">
+        <div class="map-frame">
+          <div id="map" class="map" aria-label="Карта обзорных остановок Приэльбрусья">
+            <div id="map-tiles" class="map-layer" aria-hidden="true"></div>
+            <div id="map-markers" class="map-layer"></div>
+          </div>
+          <div class="map-foot"><span>Обзорная карта мест</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+        </div>
+        <aside id="stop-detail" class="stop-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+    <section id="days" class="block itinerary">
+      <div class="wrap">
+        <p class="eyebrow">Маршрут по дням</p>
+        <h2>Неделя в горах</h2>
+        <p class="lead">Сложность указана для обычной физической формы, без опыта горных походов. Для всех походов предполагается сухая погода.</p>
+        <div id="day-cards" class="day-cards"></div>
+      </div>
+    </section>
+    <section id="stay" class="wrap block">
+      <h2>Где остановиться</h2>
+      <p class="lead">Выбери жильё там, откуда тебе удобнее добираться до начала троп.</p>
+      <ul class="stay">
+        <li><strong>Терскол</strong><span>В селе начинается маршрут к одноимённому водопаду.</span></li>
+        <li><strong>Поляна Чегет</strong><span>Рядом канатная дорога и начало тропы к нарзанам.</span></li>
+        <li><strong>Поляна Азау</strong><span>Жильё у нижней станции канатных дорог курорта «Эльбрус».</span></li>
+        <li><strong>Байдаево</strong><span>Посёлок рядом с Поляной Нарзанов.</span></li>
+        <li><strong>Тегенекли</strong><span>Варианты размещения ниже по ущелью.</span></li>
+        <li><strong>Село Эльбрус</strong><span>Отсюда удобно подъехать к ущелью Адыл-Суу.</span></li>
+      </ul>
+      <p class="small"><a href="https://base.garant.ru/414840985/">Подъезд к Адыл-Суу</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <h2>Источники и фотографии</h2>
+      <p>Паспорта туристских маршрутов, географические справки и подписи к снимкам указаны в карточках.</p>
+      <p>Картографическая подложка: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap и его участники</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
