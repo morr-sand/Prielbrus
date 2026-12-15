@@ -115,15 +115,23 @@ pins.push([5,'Поляна Чегет',...project(43.243878,42.523493),0,'S'],[7
 filters.innerHTML=['Все маршруты',...days.map((_,i)=>i===3?'День 4 · Отдых':'День '+(i+1))].map((t,i)=>'<button data-day="'+i+'">'+t+'</button>').join('');
 const bounds=v=>[Math.min(...v),Math.max(...v)];
 function fit(day){
- if(day===4){location.hash='day4';return}
  selected=day;
+ drag=null;
+ $('#map-section').setAttribute('data-rest',String(day===4));
+ map.setAttribute('aria-label',day===4?'День 4 · Отдых':'Обзорная карта Приэльбрусья');
+ [...filters.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===day)));
+ if(day===4){
+  points=[];
+  dir.innerHTML='';
+  map.innerHTML='<img class="rest-image" src="assets/rest.webp" alt="Котёнок с надписью «спать»" draggable="false">';
+  return;
+ }
  points=pins.filter(p=>!day||p[0]===day);
  const [l,r]=bounds(points.map(p=>p[2])),[t,b]=bounds(points.map(p=>p[3]));
  cx=(l+r)/2;cy=(t+b)/2;
  z=Math.max(9,Math.min(15,Math.floor(Math.log2(Math.min((map.clientWidth-109)/(r-l),(map.clientHeight-95)/(b-t))/256))));
- [...filters.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===day)));
  dir.innerHTML=points.filter(p=>p[4]).map(([d,t,x,y,k])=>'<a href="#stop'+k+'">'+k+'. '+t+'</a>').join('');
- if(day&&day!==4)dir.insertAdjacentHTML('afterbegin','<a href="#day'+day+'"><b>День '+day+'</b></a>');
+ if(day)dir.insertAdjacentHTML('afterbegin','<a href="#day'+day+'"><b>День '+day+'</b></a>');
  draw()
 }
 function draw(){
@@ -161,7 +169,7 @@ filters.onclick=e=>{if(e.target.hasAttribute('data-day'))fit(+e.target.dataset.d
 document.querySelectorAll('[data-back]').forEach(el=>el.onclick=()=>fit(+el.dataset.back));
 document.querySelectorAll('.zoom button').forEach((el,i)=>el.onclick=()=>{if(i===2)return fit(selected);z=Math.max(9,Math.min(17,z+(i?-1:1)));draw()});
 let drag;
-map.onpointerdown=e=>{if(e.target.closest('a'))return;map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
+map.onpointerdown=e=>{if(selected===4||e.target.closest('a'))return;map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
 map.onpointermove=e=>{if(!drag)return;cx=drag[2]-(e.clientX-drag[0])/(256*2**z);cy=drag[3]-(e.clientY-drag[1])/(256*2**z);draw()};
 map.onpointerup=map.onpointercancel=()=>drag=null;
 new ResizeObserver(()=>fit(selected)).observe(map);fit(0);
