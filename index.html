@@ -6,21 +6,19 @@
 <title>Приэльбрусье · Кабардино-Балкария</title>
 <meta name="description" content="Шесть прогулок и походов у Эльбруса. Карта, дневник маршрута, природные достопримечательности и жильё.">
 <link rel="preload" as="image" href="assets/saga-213.avif">
-<link rel="stylesheet" href="site.css?v=3">
-<script src="route.js?v=3" defer></script>
+<link rel="stylesheet" href="site.css?v=4">
+<script src="route.js?v=4" defer></script>
 </head>
 <body>
-<header id="top"><div><h1>Приэльбрусье</h1><p>Кабардино-Балкария</p></div></header>
+<header id="top"><div><h1>Приэльбрусье</h1><p>Кабардино-Балкария</p><div class="summary">В данном путеводителе содержится план на 7 дней с 6 маршрутами, рассчитанный на людей, ранее не совершавших сложные походы в горы, однако способных проходить большие расстояния пешком.</div></div></header>
 <main>
 <section id="stay" class="wrap">
 <h2>Где остановиться</h2>
-<p class="intro">В Приэльбрусье много хороших гостиниц, гостевых домов и коттеджей. Можно снять и отдельные апартаменты. Выбирай жильё поближе к любимым тропам или остановись в одном из сёл Баксанского ущелья на всю неделю.</p>
+<p class="intro">В Приэльбрусье много хороших гостиниц, гостевых домов и коттеджей. Можно снять и отдельные апартаменты.</p>
 <div id="hotels"></div>
-<p class="note" id="price-note"></p>
 </section>
 <section id="map-section" class="wrap">
 <h2>Карта маршрутов</h2>
-<p class="intro">За неделю мы пройдём шесть маршрутов. Первые три дня проведём у рек и водопада, а после дня отдыха увидим озеро и ледники.</p>
 <nav id="filters" aria-label="Выбрать день на карте"></nav>
 <div class="mapbox">
 <div id="map" aria-label="Обзорная карта Приэльбрусья"></div>
@@ -28,7 +26,6 @@
 <a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
 </div>
 <p class="key"><span><b>А</b> Начало</span><span><b>Б</b> Цель маршрута</span><span><i>1</i> Остановка</span><span><b>4</b> Отдых</span></p>
-<p class="note">Метки А и Б открывают описание дня, номера ведут к остановкам. Для походов туда и обратно отмечена дальняя точка. Пунктир соединяет остановки по прямой и не повторяет изгибы троп. Для навигации используй карту местности и разметку маршрута.</p>
 <div id="directory"></div>
 </section>
 <section id="journal" class="wrap"></section>
