@@ -66,7 +66,6 @@ nav button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);co
 .flag.finish{padding-right:7px}
 .flag.finish::before{transform:scaleX(-1)}
 .pin a.flag:is(:hover,:focus-visible)::before{background:#091f31}
-.key b.flag{filter:drop-shadow(0 0 1px #bde8df)}
 .pin a:not(.flag):is(:hover,:focus-visible){background:#091f31;transform:scale(1.08)}
 #map .pin:focus-within,#map .pin:hover{z-index:4}
 #map .leader{background:#173344;position:absolute;height:1.6px;transform-origin:left center}
@@ -80,7 +79,6 @@ nav button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);co
 .key span{display:flex;gap:.35rem;align-items:center}
 #directory{gap:.65rem 1rem;margin:1.2rem auto;max-width:950px}
 article{padding:3rem 0 1rem;scroll-margin-top:0}
-.key i{outline:1px solid #a9c5cf}
 #close:hover{background:#143c3c}
 article:before{content:'';height:19px;width:185px;display:block;margin:0 auto 2rem;background:url('assets/band.svg?v=9') center/auto 19px}
 .label{text-align:center;color:var(--sand);margin-bottom:.55rem}
